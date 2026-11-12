@@ -4,8 +4,7 @@ import std;
 import graph_types;
 
 namespace graphs {
-  // Absurd, but if i change visited to be of type BoolVector i get a runtime error "*** stack smashing detected ***: terminated"
-  // but with std::vector<bool> it works ...
+  // std::vector<bool>, not BoolVector: GCC bug https://gcc.gnu.org/bugzilla/show_bug.cgi?id=128681
   void visit(const AdjacencyList &graph, const int start, IntVector &order, std::vector<bool> &visited) {
     visited[start] = true;
     order.push_back(start);
