@@ -49,4 +49,32 @@ export namespace adj_list{
 
     return adj;
   }
+
+  graphs::AdjacencyList to_list(const graphs::AdjacencyMatrix &matrix) {
+    graphs::AdjacencyList adj_list(matrix.size());
+
+    for (int i = 0; i < std::ssize(matrix); i++) {
+      for (int j = 0; j < std::ssize(matrix[i]); j++) {
+        if (matrix[i][j] != graphs::INF) {
+          adj_list[i].push_back(j);
+        }
+      }
+    }
+
+    return adj_list;
+  }
+
+  graphs::WeightedAdjacencyList to_weighted_list(const graphs::AdjacencyMatrix &matrix) {
+    graphs::WeightedAdjacencyList adj_list(matrix.size());
+
+    for (int i = 0; i < std::ssize(matrix); i++) {
+      for (int j = 0; j < std::ssize(matrix[i]); j++) {
+        if (matrix[i][j] != graphs::INF) {
+          adj_list[i].push_back({j, matrix[i][j]});
+        }
+      }
+    }
+
+    return adj_list;
+  }
 }

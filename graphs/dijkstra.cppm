@@ -9,7 +9,7 @@ export namespace graphs {
     IntVector distances(graph.size(), INF);
     distances[start] = 0;
 
-    PriorityQueue<Pair, std::greater<>> pq;
+    ds::PriorityQueue<Pair, std::greater<>> pq;
     pq.push({0, start});// distance to start is 0
 
     while (!pq.empty()) {

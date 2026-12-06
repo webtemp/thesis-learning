@@ -21,9 +21,11 @@ set(CMAKE_CXX_MODULE_STD ON)
 file(GLOB SORT_MODULES CONFIGURE_DEPENDS sorts/*.cppm)
 file(GLOB GRAPH_MODULES CONFIGURE_DEPENDS graphs/*.cppm)
 
+file(GLOB DS_MODULES CONFIGURE_DEPENDS ds/*.cppm)
+
 add_executable(main main.cpp)
 
-target_sources(main PUBLIC FILE_SET CXX_MODULES FILES ${SORT_MODULES} ${GRAPH_MODULES})
+target_sources(main PUBLIC FILE_SET CXX_MODULES FILES ${SORT_MODULES} ${GRAPH_MODULES} ${DS_MODULES})
 target_compile_options(main PRIVATE -Wall -Wextra)
 
 # Guard against CLion Nova inserting #include on autocomplete (bug CPP-48644).

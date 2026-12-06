@@ -14,6 +14,8 @@ import dfs;
 import dijkstra;
 import graph_types;
 
+import stack;
+
 template <typename Compare = std::less<> >
 static void check_sort(std::string_view name, const std::vector<int>& numbers, const Compare compare = {}) {
   std::string verdict = "CORRECT";
@@ -135,4 +137,5 @@ int main() {
   run_traversals();
   std::println();
   run_dijkstra();
+  std::println();
 }

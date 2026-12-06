@@ -2,7 +2,7 @@ export module heap;
 
 import std;
 
-export namespace graphs {
+export namespace ds {
 
   template <typename Element, typename Compare = std::less<> >
   void heap_sift_down_v2(std::span<Element> array, std::size_t parent_index, Compare compare = {}) {

@@ -3,7 +3,7 @@ export module priority_queue;
 import std;
 import heap;
 
-export namespace graphs {
+export namespace ds {
     template <typename Element, typename Comparator = std::less<>>
     class PriorityQueue {
     private:
@@ -23,7 +23,7 @@ export namespace graphs {
             compare = comparator;
 
             std::span<Element> elements{container};
-            graphs::build_heap(elements, compare);
+            ds::build_heap(elements, compare);
         }
 
         auto size() const {
@@ -70,7 +70,7 @@ export namespace graphs {
             container[0] = std::move(container.back());
             container.pop_back();
 
-            graphs::heap_sift_down(std::span<Element>{container}, 0, compare);
+            ds::heap_sift_down(std::span<Element>{container}, 0, compare);
 
             return value;
         }
